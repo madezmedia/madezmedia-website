@@ -1,5 +1,6 @@
 'use client';
 
+import { TrackedLink } from '@/app/_components/TrackedLink';
 import React, { useState, useId } from 'react';
 
 export function ROICalculator() {
@@ -129,14 +130,14 @@ export function ROICalculator() {
             </p>
           </div>
 
-          <a
+          <TrackedLink event="booking_clicked" analyticsTarget="assessment" location="roi-calculator"
             href="https://cal.com/mad-ez-media/ai-automation-discovery"
             target="_blank"
             rel="noopener noreferrer"
             className="calc-cta-btn"
           >
             Claim Your $499 Assessment Audit →
-          </a>
+          </TrackedLink>
         </div>
       </div>
     </div>

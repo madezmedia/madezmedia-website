@@ -1,5 +1,6 @@
 'use client';
 
+import { TrackedLink } from '@/app/_components/TrackedLink';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -41,9 +42,9 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link href="/bentley" className="site-header__cta">
+        <TrackedLink event="cta_clicked" analyticsTarget="bentley" location="header" href="/bentley" className="site-header__cta">
           Talk to Bentley →
-        </Link>
+        </TrackedLink>
       </div>
     </header>
   );

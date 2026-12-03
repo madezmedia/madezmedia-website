@@ -1,7 +1,7 @@
 'use client';
 
+import { TrackedLink } from '@/app/_components/TrackedLink';
 import { useRef } from 'react';
-import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
 import { heroStagger, fadeUp } from '../ui/Animations';
@@ -105,19 +105,19 @@ export function Hero() {
           variants={heroStagger}
         >
           <motion.div variants={fadeUp}>
-            <Link href="/#contact" className="home-hero__btn home-hero__btn--primary">
+            <TrackedLink event="cta_clicked" analyticsTarget="contact" location="hero" href="/#contact" className="home-hero__btn home-hero__btn--primary">
               Talk to Bentley →
-            </Link>
+            </TrackedLink>
           </motion.div>
           <motion.div variants={fadeUp}>
-            <Link href="/assessment" className="home-hero__btn home-hero__btn--quiet">
+            <TrackedLink event="cta_clicked" analyticsTarget="assessment" location="hero" href="/assessment" className="home-hero__btn home-hero__btn--quiet">
               $499 AI Audit →
-            </Link>
+            </TrackedLink>
           </motion.div>
           <motion.div variants={fadeUp}>
-            <Link href="/fleet" className="home-hero__btn home-hero__btn--quiet">
+            <TrackedLink event="cta_clicked" analyticsTarget="fleet" location="hero" href="/fleet" className="home-hero__btn home-hero__btn--quiet">
               $4,500 Fleet Deployment →
-            </Link>
+            </TrackedLink>
           </motion.div>
         </motion.div>
       </div>

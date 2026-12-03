@@ -1,3 +1,5 @@
+import { TrackedLink } from '@/app/_components/TrackedLink';
+
 export function IntakeCTA() {
   return (
     <section
@@ -57,7 +59,7 @@ export function IntakeCTA() {
           gap: 16,
           flexWrap: 'wrap',
         }}>
-          <a
+          <TrackedLink event="cta_clicked" analyticsTarget="bentley" location="voice-intake"
             href="/bentley"
             style={{
               display: 'inline-flex',
@@ -73,8 +75,8 @@ export function IntakeCTA() {
             }}
           >
             Talk to Bentley →
-          </a>
-          <a
+          </TrackedLink>
+          <TrackedLink event="booking_clicked" analyticsTarget="voice-ai" location="voice-intake"
             href="https://cal.com/duane-madezmedia"
             style={{
               display: 'inline-flex',
@@ -90,7 +92,7 @@ export function IntakeCTA() {
             }}
           >
             Book Duane direct
-          </a>
+          </TrackedLink>
         </div>
 
         <p style={{

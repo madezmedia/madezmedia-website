@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { TrackedLink } from '@/app/_components/TrackedLink';
+import { useRef, useState } from 'react';
+import { track } from '@vercel/analytics';
 import '../starter-kit.css';
 
 const CHECKLIST_ITEMS = [
@@ -98,9 +100,19 @@ export function StarterKitPage() {
   const [form, setForm] = useState({ firstName: '', email: '', businessType: '' });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const formStarted = useRef(false);
+  const submitting = useRef(false);
+
+  const handleFormStart = () => {
+    if (formStarted.current) return;
+    formStarted.current = true;
+    track('form_started', { target: 'voice-ai-checklist', location: 'checklist-form' });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     setLoading(true);
     try {
       const res = await fetch('/api/starter-kit', {
@@ -108,10 +120,14 @@ export function StarterKitPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
-      if (res.ok) setSubmitted(true);
+      if (res.ok) {
+        setSubmitted(true);
+        track('lead_submitted', { target: 'voice-ai-checklist', location: 'checklist-form' });
+      }
     } catch {
       setSubmitted(true);
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   };
@@ -133,7 +149,7 @@ export function StarterKitPage() {
             $300&ndash;$2,000/month for something that just takes messages.
           </p>
           <div className="sk-btn-row">
-            <a href="#get-checklist" className="sk-btn">Get the Free Checklist ↓</a>
+            <TrackedLink event="cta_clicked" analyticsTarget="voice-ai-checklist" location="hero" href="#get-checklist" className="sk-btn">Get the Free Checklist ↓</TrackedLink>
             <a href="#checklist" className="sk-btn sk-btn--ghost">See what&rsquo;s inside</a>
           </div>
           <div className="sk-social-proof">
@@ -298,7 +314,7 @@ export function StarterKitPage() {
             {/* Right: form */}
             <div>
               {!submitted ? (
-                <form className="sk-form" onSubmit={handleSubmit}>
+                <form className="sk-form" onSubmit={handleSubmit} onChange={handleFormStart}>
                   <h3>Send me the checklist</h3>
                   <p>Enter your email and I&rsquo;ll send you the full download — plus a 5-day email micro-course on evaluating AI phone systems.</p>
                   <div className="sk-field">
@@ -351,9 +367,9 @@ export function StarterKitPage() {
                   <div className="sk-success-icon">✓</div>
                   <h3>Check your inbox!</h3>
                   <p>The full Voice AI Evaluation Checklist is on its way. While you wait — want to talk through what you&rsquo;re evaluating?</p>
-                  <a href="https://cal.com/mad-ez-media/ai-automation-discovery" target="_blank" rel="noopener noreferrer" className="sk-btn">
+                  <TrackedLink event="booking_clicked" analyticsTarget="voice-ai-checklist" location="form-success" href="https://cal.com/mad-ez-media/ai-automation-discovery" target="_blank" rel="noopener noreferrer" className="sk-btn">
                     Book a Free 20-Min Strategy Call →
-                  </a>
+                  </TrackedLink>
                 </div>
               )}
             </div>
@@ -372,9 +388,9 @@ export function StarterKitPage() {
             on whether we&rsquo;re the right fit.
           </p>
           <div className="sk-btn-row">
-            <a href="https://cal.com/mad-ez-media/ai-automation-discovery" target="_blank" rel="noopener noreferrer" className="sk-btn sk-btn--bone">
+            <TrackedLink event="booking_clicked" analyticsTarget="voice-ai-checklist" location="footer" href="https://cal.com/mad-ez-media/ai-automation-discovery" target="_blank" rel="noopener noreferrer" className="sk-btn sk-btn--bone">
               Book a Free Strategy Call →
-            </a>
+            </TrackedLink>
             <a href="https://madezmedia.com" target="_blank" rel="noopener noreferrer" className="sk-btn sk-btn--ghost">
               madezmedia.com →
             </a>

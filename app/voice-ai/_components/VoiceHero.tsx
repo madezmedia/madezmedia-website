@@ -1,5 +1,6 @@
 'use client';
 
+import { TrackedLink } from '@/app/_components/TrackedLink';
 import { useState, useEffect } from 'react';
 
 export function VoiceHero() {
@@ -129,12 +130,12 @@ export function VoiceHero() {
           </p>
 
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-            <a href="#intake" style={{
+            <TrackedLink event="cta_clicked" analyticsTarget="voice-ai" location="hero-intake" href="#intake" style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
               background: '#fff', color: 'var(--ink-950)',
               padding: '20px 36px', borderRadius: 8, textDecoration: 'none',
               fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: 17,
-            }}>Book Intake Call</a>
+            }}>Book Intake Call</TrackedLink>
             <a href="#pricing" style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
               border: '1px solid rgba(255,255,255,0.2)',
