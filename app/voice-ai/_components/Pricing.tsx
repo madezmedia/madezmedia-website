@@ -1,3 +1,5 @@
+import { TrackedLink } from '@/app/_components/TrackedLink';
+
 const TIERS = [
   {
     name: 'Starter',
@@ -125,7 +127,7 @@ export function Pricing() {
                   </li>
                 ))}
               </ul>
-              <a
+              <TrackedLink event="cta_clicked" analyticsTarget="voice-ai" location="pricing"
                 href="#intake"
                 style={{
                   marginTop: 'auto',
@@ -140,7 +142,7 @@ export function Pricing() {
                 }}
               >
                 Start {tier.name} →
-              </a>
+              </TrackedLink>
             </div>
           ))}
         </div>
