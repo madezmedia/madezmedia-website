@@ -1,3 +1,4 @@
+import { TrackedLink } from '@/app/_components/TrackedLink';
 import type { Metadata } from 'next';
 import './assessment.css';
 import { ROICalculator } from './_components/ROICalculator';
@@ -85,22 +86,22 @@ export default function AssessmentPage() {
           Most AI implementations fail because generic tools lack persistent operational memory. Our 90-Minute White-Glove Audit pinpoints your exact workflow leaks and maps your custom ACMI fleet path.
         </p>
         <div className="hero-ctas">
-          <a
+          <TrackedLink event="booking_clicked" analyticsTarget="assessment" location="hero-assessment"
             href="https://cal.com/mad-ez-media/ai-automation-discovery"
             target="_blank"
             rel="noopener noreferrer"
             className="cta-primary"
           >
             Claim $499 White-Glove Assessment →
-          </a>
-          <a
+          </TrackedLink>
+          <TrackedLink event="booking_clicked" analyticsTarget="assessment" location="hero-consult"
             href="https://cal.com/mad-ez-media/ai-automation-discovery"
             target="_blank"
             rel="noopener noreferrer"
             className="cta-secondary"
           >
             Book Free 15-Min Consult
-          </a>
+          </TrackedLink>
         </div>
       </section>
 
@@ -182,14 +183,14 @@ export default function AssessmentPage() {
                 <li>High-level AI opportunity roadmap</li>
               </ul>
             </div>
-            <a
+            <TrackedLink event="booking_clicked" analyticsTarget="assessment" location="pricing-consult"
               href="https://cal.com/mad-ez-media/ai-automation-discovery"
               target="_blank"
               rel="noopener noreferrer"
               className="price-cta-btn secondary"
             >
               Book Free 15-Min Consult →
-            </a>
+            </TrackedLink>
           </div>
 
           {/* Tier 1 */}
@@ -212,14 +213,14 @@ export default function AssessmentPage() {
                 <li>Backed by 5+ hr/wk returned guarantee</li>
               </ul>
             </div>
-            <a
+            <TrackedLink event="booking_clicked" analyticsTarget="assessment" location="pricing-assessment"
               href="https://cal.com/mad-ez-media/ai-automation-discovery"
               target="_blank"
               rel="noopener noreferrer"
               className="price-cta-btn primary"
             >
               Get $499 White-Glove Assessment →
-            </a>
+            </TrackedLink>
           </div>
 
           {/* Tier 2 */}
@@ -242,14 +243,14 @@ export default function AssessmentPage() {
                 <li>Full ACMI state memory relay integration</li>
               </ul>
             </div>
-            <a
+            <TrackedLink event="booking_clicked" analyticsTarget="assessment" location="pricing-fleet"
               href="https://cal.com/mad-ez-media/ai-automation-discovery"
               target="_blank"
               rel="noopener noreferrer"
               className="price-cta-btn secondary"
             >
               Deploy Private Fleet →
-            </a>
+            </TrackedLink>
           </div>
         </div>
       </section>
@@ -317,14 +318,14 @@ export default function AssessmentPage() {
               If our $499 Assessment does not uncover at least 5 hours per week of recoverable labor per employee in your business, we will refund 100% of your fee immediately. No fine print.
             </p>
           </div>
-          <a
+          <TrackedLink event="booking_clicked" analyticsTarget="assessment" location="guarantee"
             href="https://cal.com/mad-ez-media/ai-automation-discovery"
             target="_blank"
             rel="noopener noreferrer"
             className="cta-primary"
           >
             Claim Your Assessment →
-          </a>
+          </TrackedLink>
         </div>
       </div>
     </main>

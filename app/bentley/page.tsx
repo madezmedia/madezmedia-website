@@ -1,3 +1,4 @@
+import { TrackedLink } from '@/app/_components/TrackedLink';
 import type { Metadata } from 'next';
 import './page.css';
 import { BentleyChat } from './_BentleyChat';
@@ -44,7 +45,7 @@ export default function BentleyPage() {
           <span className="meta">Agent · 24/7 · running on ACMI</span>
         </a>
 
-        <a className="touchpoint" href="https://cal.com/duane-madezmedia" target="_blank" rel="noopener noreferrer">
+        <TrackedLink event="booking_clicked" analyticsTarget="bentley" location="touchpoints" className="touchpoint" href="https://cal.com/duane-madezmedia" target="_blank" rel="noopener noreferrer">
           <div className={`badge ${duane.class}`}>{duane.label}</div>
           <h3>Book Duane</h3>
           <p>
@@ -52,9 +53,9 @@ export default function BentleyPage() {
             no decks — if we&apos;re not a fit he&apos;ll tell you who is.
           </p>
           <span className="meta">Human · cal.com</span>
-        </a>
+        </TrackedLink>
 
-        <a className="touchpoint" href="tel:+17049011026">
+        <TrackedLink event="contact_clicked" analyticsTarget="phone" location="touchpoints" className="touchpoint" href="tel:+17049011026">
           <div className="badge live">Live now · call any time</div>
           <h3>Voice with Bentley</h3>
           <p>
@@ -63,7 +64,7 @@ export default function BentleyPage() {
             the next channel remembers.
           </p>
           <span className="meta">Agent · voice · Vapi · 24/7</span>
-        </a>
+        </TrackedLink>
       </div>
 
       <section className="chat-section" id="chat-with-bentley">

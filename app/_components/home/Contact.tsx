@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { TrackedLink } from '@/app/_components/TrackedLink';
 import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
@@ -63,13 +63,13 @@ export function Contact() {
           variants={staggerContainer}
         >
           <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-            <Link href="/bentley" className="home-contact__btn home-contact__btn--primary">Talk to Bentley →</Link>
+            <TrackedLink event="cta_clicked" analyticsTarget="bentley" location="contact" href="/bentley" className="home-contact__btn home-contact__btn--primary">Talk to Bentley →</TrackedLink>
           </motion.div>
           <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-            <Link href="/assessment" className="home-contact__btn home-contact__btn--quiet">$499 AI Assessment →</Link>
+            <TrackedLink event="cta_clicked" analyticsTarget="assessment" location="contact" href="/assessment" className="home-contact__btn home-contact__btn--quiet">$499 AI Assessment →</TrackedLink>
           </motion.div>
           <motion.div variants={fadeUp} transition={{ duration: 0.5 }}>
-            <Link href="/fleet" className="home-contact__btn home-contact__btn--quiet">$4,500 Agent Fleet →</Link>
+            <TrackedLink event="cta_clicked" analyticsTarget="fleet" location="contact" href="/fleet" className="home-contact__btn home-contact__btn--quiet">$4,500 Agent Fleet →</TrackedLink>
           </motion.div>
         </motion.div>
       </div>

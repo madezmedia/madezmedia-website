@@ -4,6 +4,7 @@ import './globals.css';
 import './_components/site/site.css';
 import { SiteHeader } from './_components/site/SiteHeader';
 import { SiteFooter } from './_components/site/SiteFooter';
+import { WebAnalytics } from './_components/WebAnalytics';
 import { PostHogProvider } from './_components/PostHogProvider';
 
 const montserrat = Montserrat({
@@ -99,6 +100,7 @@ export default function RootLayout({
           {children}
           <SiteFooter />
         </PostHogProvider>
+        <WebAnalytics />
       </body>
     </html>
   );

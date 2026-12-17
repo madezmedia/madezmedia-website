@@ -1,3 +1,4 @@
+import { TrackedLink } from '@/app/_components/TrackedLink';
 import type { Metadata } from 'next';
 import './fleet.css';
 
@@ -87,14 +88,14 @@ export default function FleetPage() {
           Generic web chatbots forget your business the moment you close the tab. We deploy single-tenant, private ACMI agent fleets with persistent memory, background cron processing, and dedicated Redis instances that stay synchronized 24/7.
         </p>
         <div className="hero-ctas">
-          <a
+          <TrackedLink event="booking_clicked" analyticsTarget="fleet" location="hero"
             href="https://cal.com/mad-ez-media/ai-automation-discovery"
             target="_blank"
             rel="noopener noreferrer"
             className="cta-primary"
           >
             Deploy Your Fleet →
-          </a>
+          </TrackedLink>
         </div>
       </section>
 
@@ -188,14 +189,14 @@ export default function FleetPage() {
                 <li>Production hand-off &amp; operational documentation</li>
               </ul>
             </div>
-            <a
+            <TrackedLink event="booking_clicked" analyticsTarget="fleet" location="pricing-deployment"
               href="https://cal.com/mad-ez-media/ai-automation-discovery"
               target="_blank"
               rel="noopener noreferrer"
               className="fleet-cta-btn primary"
             >
               Schedule Deployment Discovery →
-            </a>
+            </TrackedLink>
           </div>
 
           {/* Managed Fleet Retainer */}
@@ -216,14 +217,14 @@ export default function FleetPage() {
                 <li>Dedicated priority engineering communication channel</li>
               </ul>
             </div>
-            <a
+            <TrackedLink event="booking_clicked" analyticsTarget="fleet" location="pricing-retainer"
               href="https://cal.com/mad-ez-media/ai-automation-discovery"
               target="_blank"
               rel="noopener noreferrer"
               className="fleet-cta-btn secondary"
             >
               Deploy &amp; Retain Fleet →
-            </a>
+            </TrackedLink>
           </div>
         </div>
       </section>
@@ -288,14 +289,14 @@ export default function FleetPage() {
             <div className="mzm-eyebrow" style={{ color: 'var(--process-cyan)' }}>GET STARTED</div>
             <h2>Ready to Deploy Your <span className="em">Autonomous Fleet?</span></h2>
           </div>
-          <a
+          <TrackedLink event="booking_clicked" analyticsTarget="fleet" location="bottom-cta"
             href="https://cal.com/mad-ez-media/ai-automation-discovery"
             target="_blank"
             rel="noopener noreferrer"
             className="banner-cta-btn"
           >
             Schedule Discovery Call →
-          </a>
+          </TrackedLink>
         </div>
       </div>
     </main>
