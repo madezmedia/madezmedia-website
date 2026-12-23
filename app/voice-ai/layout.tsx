@@ -1,26 +1,5 @@
 import type { Metadata } from 'next';
-import { Montserrat, Raleway, JetBrains_Mono } from 'next/font/google';
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '700', '900'],
-  variable: '--font-montserrat',
-  display: 'swap',
-});
-
-const raleway = Raleway({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-raleway',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
+import { montserrat, raleway, jetbrainsMono } from '../fonts';
 
 export const metadata: Metadata = {
   title: 'AI Voice Agents · Mad EZ Media',

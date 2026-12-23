@@ -1,32 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Montserrat, Raleway, JetBrains_Mono } from 'next/font/google';
+import { montserrat, raleway, jetbrainsMono } from './fonts';
 import './globals.css';
 import './_components/site/site.css';
 import { SiteHeader } from './_components/site/SiteHeader';
 import { SiteFooter } from './_components/site/SiteFooter';
 import { WebAnalytics } from './_components/WebAnalytics';
 import { PostHogProvider } from './_components/PostHogProvider';
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '700', '800', '900'],  /* 800 added for section H2 per director review */
-  variable: '--font-montserrat',
-  display: 'swap',
-});
-
-const raleway = Raleway({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-raleway',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
 
 export const viewport: Viewport = {
   themeColor: '#faf9f5',
